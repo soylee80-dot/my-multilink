@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>차트통역사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #F7F6F3;
+      color: #1A1A1A;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 52px 24px 72px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding-bottom: 36px;
+    }
+
+    .profile-img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 1px solid #E0DDD8;
+    }
+
+    .name {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .intro {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 28px;
+      height: 1px;
+      background: #C8C4BE;
+      margin: 32px auto;
+    }
+
+    /* ── Section Label ── */
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ABABAB;
+      margin-bottom: 14px;
+    }
+
+    /* ── KakaoTalk CTA ── */
+    /* 카카오톡 채널 링크가 생기면 href="#kakao" 부분을 실제 링크로 교체하세요 */
+    .btn-kakao {
+      display: block;
+      width: 100%;
+      padding: 17px 24px;
+      background: #1A1A1A;
+      color: #F7F6F3;
+      text-decoration: none;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-kakao:hover { background: #333; }
+
+    .btn-note {
+      text-align: center;
+      font-size: 11px;
+      color: #BBBBBB;
+      margin-bottom: 40px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Membership Cards ── */
+    .membership-wrap { margin-bottom: 40px; }
+
+    .card {
+      display: block;
+      border: 1px solid #E0DDD8;
+      padding: 22px 24px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #1A1A1A; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-name {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-badge {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border: 1px solid #1A1A1A;
+      color: #1A1A1A;
+    }
+
+    .card-badge.vip {
+      background: #1A1A1A;
+      color: #F7F6F3;
+    }
+
+    /* ── Basic (Yellow) ── */
+    .card.basic {
+      background: #FFFBEC;
+      border-color: #C9A800;
+    }
+    .card.basic:hover { border-color: #9A7D00; }
+    .card.basic .card-badge {
+      border-color: #C9A800;
+      color: #8A6E00;
+    }
+    .card.basic .card-price { color: #8A6E00; }
+
+    /* ── VIP (Red) ── */
+    .card.vip-card {
+      background: #FFF5F5;
+      border-color: #C0392B;
+    }
+    .card.vip-card:hover { border-color: #922B21; }
+    .card.vip-card .card-badge.vip {
+      background: #C0392B;
+      border-color: #C0392B;
+      color: #fff;
+    }
+    .card.vip-card .card-price { color: #C0392B; }
+
+    .card-price {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-price span {
+      font-size: 12px;
+      color: #999;
+      font-weight: 300;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* ── Free Resource ── */
+    .btn-free {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      border: 1px solid #C8C4BE;
+      background: transparent;
+      color: #1A1A1A;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      margin-bottom: 40px;
+      transition: border-color 0.2s;
+    }
+
+    .btn-free:hover { border-color: #1A1A1A; }
+
+    /* ── Nav Links ── */
+    .links-wrap { margin-bottom: 52px; }
+
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ECEAE6;
+      text-decoration: none;
+      color: #1A1A1A;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .link-item:first-child { border-top: 1px solid #ECEAE6; }
+    .link-item:hover { color: #555; }
+
+    .link-arrow { font-size: 13px; color: #CCCCCC; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: #CCCCCC;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <img src="12333.PNG" alt="차트통역사" class="profile-img">
+      <h1 class="name">차트통역사</h1>
+      <p class="tagline">주식강사 &middot; 종목분석 &middot; 7년 경력</p>
+      <p class="intro">차트, 어렵지 않아요.<br>제가 쉽게 통역해드릴게요.</p>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- KakaoTalk CTA -->
+    <a href="#kakao" class="btn-kakao">카카오톡으로 문의하기</a>
+    <p class="btn-note">부담 없이 먼저 물어보세요</p>
+
+    <!-- Membership -->
+    <div class="membership-wrap">
+      <p class="section-label">멤버십</p>
+
+      <a href="https://contents.premium.naver.com/123/chart101" class="card basic" target="_blank" rel="noopener">
+        <div class="card-header">
+          <span class="card-name">차트통역사 베이직</span>
+          <span class="card-badge">BASIC</span>
+        </div>
+        <p class="card-price">29,000원 <span>/ 월</span></p>
+        <p class="card-desc">차트 읽는 법부터 차근차근.<br>초보자도 따라올 수 있어요.</p>
+      </a>
+
+      <a href="https://contents.premium.naver.com/123/chart777" class="card vip-card" target="_blank" rel="noopener">
+        <div class="card-header">
+          <span class="card-name">차트통역사 VIP</span>
+          <span class="card-badge vip">VIP</span>
+        </div>
+        <p class="card-price">150,000원 <span>/ 월</span></p>
+        <p class="card-desc">종목분석부터 실전 전략까지.<br>더 깊이, 함께해요.</p>
+      </a>
+    </div>
+
+    <!-- Free Resource -->
+    <p class="section-label">무료 자료</p>
+    <a href="https://docs.google.com/presentation/d/1VHVK70cTm-JV0LGBWL7HXMGAM2GM80Km/edit?usp=drive_link&ouid=108685925853090278288&rtpof=true&sd=true"
+       class="btn-free" target="_blank" rel="noopener">
+      차트 읽기 입문 가이드 &mdash; 무료로 받아보기
+    </a>
+
+    <!-- Nav Links -->
+    <p class="section-label">더 알아보기</p>
+    <div class="links-wrap">
+      <a href="https://blog.naver.com/stock2023" class="link-item" target="_blank" rel="noopener">
+        <span>네이버 블로그</span>
+        <span class="link-arrow">&#8594;</span>
+      </a>
+      <a href="https://www.youtube.com/@Hermes0615" class="link-item" target="_blank" rel="noopener">
+        <span>유튜브 채널</span>
+        <span class="link-arrow">&#8594;</span>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      &copy; 2026 차트통역사
+    </footer>
+
+  </div>
+</body>
+</html>
